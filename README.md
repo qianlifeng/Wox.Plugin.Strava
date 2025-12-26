@@ -1,17 +1,19 @@
-# Wox.Plugin.replaceme_with_projectname
+# Wox.Plugin.Strava
 
-# How to use this template
+A Wox plugin to search and view Strava activities.
 
-- clone this repository
-- search all text `replaceme_with_` and replace with your value
+![](image/screenshot.png)
 
-# Build
-`make build`
+## Features
 
-# Build wox file which is ready for distribute
-`make publish`
+- Search Strava activities by name.
+- View activity details such as distance, duration, and date.
+- Open activities in the Strava web interface.
 
-# Recommand extensions for vscode
-- ms-python.python
-- charliermarsh.ruff
-- ms-python.mypy-type-checker
+## Installation
+
+`wpm install strava`
+
+## Configuration
+
+Use `strava login` to authenticate with your Strava account

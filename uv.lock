@@ -45,27 +45,6 @@ wheels = [
 ]
 
 [[package]]
-name = "replaceme-with-projectname"
-version = "0.1.0"
-source = { virtual = "." }
-dependencies = [
-    { name = "wox-plugin" },
-]
-
-[package.optional-dependencies]
-dev = [
-    { name = "mypy" },
-    { name = "ruff" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "mypy", marker = "extra == 'dev'" },
-    { name = "ruff", marker = "extra == 'dev'" },
-    { name = "wox-plugin", specifier = "==0.0.48" },
-]
-
-[[package]]
 name = "ruff"
 version = "0.8.4"
 source = { registry = "https://pypi.org/simple" }
@@ -140,9 +119,30 @@ wheels = [
 
 [[package]]
 name = "wox-plugin"
-version = "0.0.48"
+version = "0.0.67"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/59/e7/1a4f6701f653d7243d8ec35b29aad8e377760e03a61092e3950b53f2aadb/wox_plugin-0.0.48.tar.gz", hash = "sha256:132820a60dddc5d130c049ce302aba519b10e6a409e87453be393472f55153ba", size = 34994 }
+sdist = { url = "https://files.pythonhosted.org/packages/4c/6a/56b4b2aec2d2536298e7178cab1ccf8d116320761dfd944bdca5505f9ee5/wox_plugin-0.0.67.tar.gz", hash = "sha256:4a0cbf98977110ba509b1fe24b4c4d45a7c64f3630f3e896593789150ce0f8ee", size = 39365 }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f2/68/0b131ae43f8a95fb2f8eb6f36c69606accb0c2729544ea92082256bd9957/wox_plugin-0.0.48-py3-none-any.whl", hash = "sha256:5a34cd5a59f8dbd218a45618ee00ce0c4c50e03d39f1dc237fcbd0ad34f013d5", size = 10386 },
+    { url = "https://files.pythonhosted.org/packages/99/bc/edaa6a50d9cc0adb3cb447239bbcfab4561fc3c7bcd63fb1209e17490f91/wox_plugin-0.0.67-py3-none-any.whl", hash = "sha256:c2d44b90ffa508d0bd55da9d57be519047d7b7f94346a8f0eab3caf561733084", size = 16001 },
+]
+
+[[package]]
+name = "wox-strava"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "wox-plugin" },
+]
+
+[package.optional-dependencies]
+dev = [
+    { name = "mypy" },
+    { name = "ruff" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "mypy", marker = "extra == 'dev'" },
+    { name = "ruff", marker = "extra == 'dev'" },
+    { name = "wox-plugin", specifier = "==0.0.67" },
 ]

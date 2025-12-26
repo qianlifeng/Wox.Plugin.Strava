@@ -1,10 +1,10 @@
 [project]
-name = "replaceme_with_projectname"
+name = "wox_strava"
 version = "0.1.0"
 description = "replace_with_description"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = ["wox-plugin==0.0.56"]
+dependencies = ["wox-plugin==0.0.67"]
 
 [project.optional-dependencies]
 dev = ["ruff", "mypy"]

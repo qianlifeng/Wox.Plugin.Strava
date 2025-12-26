@@ -1,20 +1,95 @@
 {
-    "Id": "replaceme_with_id",
+    "Id": "c6f8712d-18a5-46f2-92e1-603964f4dd00",
     "TriggerKeywords": [
-        "replaceme_with_keyword"
+        "strava",
+        "workouts"
     ],
-    "Name": "replaceme_with_name",
-    "Description": "replaceme_with_description",
-    "Author": "",
+    "Name": "Strava",
+    "Description": "i18n:plugin_description",
+    "Author": "qianlifeng",
     "Version": "0.0.1",
     "MinWoxVersion": "2.0.0",
     "Runtime": "python",
-    "Website": "replaceme_with_website",
-    "Entry": "replaceme_with_projectname/main.py",
+    "Website": "https://github.com/qianlifeng/Wox.Plugin.Strava",
+    "Entry": "wox_strava/main.py",
     "Icon": "relative:image/app.png",
     "SupportedOS": [
         "windows",
         "linux",
         "darwin"
-    ]
+    ],
+    "Commands": [
+        {
+            "Command": "login",
+            "Description": "i18n:command_login_desc"
+        },
+        {
+            "Command": "logout",
+            "Description": "i18n:command_logout_desc"
+        }
+    ],
+    "Features": [
+        {
+            "Name": "deeplink",
+            "Params": {}
+        }
+    ],
+    "i18n": {
+        "en_US": {
+            "plugin_description": "A plugin to interact with Strava workouts",
+            "command_login_desc": "Authenticate with Strava",
+            "command_logout_desc": "Sign out from Strava",
+            "connect_title": "Connect Strava",
+            "connect_subtitle_login": "Connect to Strava to load your workouts.",
+            "connect_subtitle_missing_worker": "Missing STRAVA_WORKER_URL. Update constants and connect.",
+            "unauthorized_title": "Not authorized",
+            "unauthorized_subtitle": "Run `strava login` to connect your account.",
+            "logout_title": "Sign out from Strava",
+            "logout_subtitle": "Clear cached tokens and local data.",
+            "action_connect": "Connect to Strava",
+            "action_logout": "Log out",
+            "action_open_browser": "Open in Browser",
+            "load_failed_title": "Unable to load Strava activities",
+            "load_failed_subtitle": "Check your connection and try again.",
+            "no_activities_title": "No activities found",
+            "no_activities_subtitle": "Try a different keyword.",
+            "notify_missing_worker": "Missing STRAVA_WORKER_URL.",
+            "notify_browser_opened": "Browser opened. Finish Strava authorization.",
+            "notify_auth_failed": "Strava authorization failed.",
+            "notify_missing_state": "Missing state in deep link.",
+            "notify_state_mismatch": "Strava authorization state mismatch.",
+            "notify_missing_token": "Missing token payload in deep link.",
+            "notify_auth_success": "Strava authorization successful.",
+            "notify_no_url": "No URL found for activity.",
+            "notify_tokens_cleared": "Strava tokens cleared."
+        },
+        "zh_CN": {
+            "plugin_description": "一个与 Strava 训练记录交互的插件",
+            "command_login_desc": "连接 Strava",
+            "command_logout_desc": "退出 Strava",
+            "connect_title": "连接 Strava",
+            "connect_subtitle_login": "连接 Strava 以加载训练记录。",
+            "connect_subtitle_missing_worker": "缺少 STRAVA_WORKER_URL，请更新常量后再连接。",
+            "unauthorized_title": "未授权",
+            "unauthorized_subtitle": "运行 `strava login` 连接账号。",
+            "logout_title": "退出 Strava",
+            "logout_subtitle": "清除本地令牌和缓存数据。",
+            "action_connect": "连接 Strava",
+            "action_logout": "退出登录",
+            "action_open_browser": "在浏览器中打开",
+            "load_failed_title": "无法加载 Strava 活动",
+            "load_failed_subtitle": "请检查网络后重试。",
+            "no_activities_title": "未找到活动",
+            "no_activities_subtitle": "尝试其他关键词。",
+            "notify_missing_worker": "缺少 STRAVA_WORKER_URL。",
+            "notify_browser_opened": "已打开浏览器，请完成 Strava 授权。",
+            "notify_auth_failed": "Strava 授权失败。",
+            "notify_missing_state": "深度链接缺少 state。",
+            "notify_state_mismatch": "Strava 授权状态不匹配。",
+            "notify_missing_token": "深度链接缺少 token 数据。",
+            "notify_auth_success": "Strava 授权成功。",
+            "notify_no_url": "未找到活动链接。",
+            "notify_tokens_cleared": "Strava 令牌已清除。"
+        }
+    }
 }
