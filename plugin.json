@@ -7,7 +7,7 @@
   "Name": "Strava",
   "Description": "i18n:plugin_description",
   "Author": "qianlifeng",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "MinWoxVersion": "2.5.2",
   "Runtime": "WASM",
   "Website": "https://github.com/qianlifeng/Wox.Plugin.Strava",
@@ -45,6 +45,55 @@
       "Name": "deepLink"
     }
   ],
+  "Widgets": [
+    {
+      "Id": "activity-stats",
+      "Name": "i18n:widget_stats_name",
+      "Description": "i18n:widget_stats_description",
+      "Template": "stats",
+      "RefreshIntervalSeconds": 600,
+      "PreviewMetrics": [
+        {
+          "Label": "i18n:widget_metric_distance",
+          "Value": "32.4",
+          "Unit": "km"
+        },
+        {
+          "Label": "i18n:widget_metric_workouts",
+          "Value": "4"
+        }
+      ],
+      "SettingDefinitions": [
+        {
+          "Type": "select",
+          "Value": {
+            "Key": "period",
+            "Label": "i18n:widget_period_label",
+            "DefaultValue": "7d",
+            "Options": [
+              {
+                "Label": "i18n:widget_period_7d",
+                "Value": "7d"
+              },
+              {
+                "Label": "i18n:widget_period_30d",
+                "Value": "30d"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "Id": "recent-activities",
+      "Name": "i18n:widget_recent_name",
+      "Description": "i18n:widget_recent_description",
+      "Template": "list",
+      "Title": "i18n:widget_recent_name",
+      "TitleIcon": "relative:image/app.png",
+      "RefreshIntervalSeconds": 600
+    }
+  ],
   "I18n": {
     "en_US": {
       "plugin_description": "A plugin to interact with Strava workouts",
@@ -72,7 +121,21 @@
       "notify_missing_token": "Missing token payload in deep link.",
       "notify_auth_success": "Strava authorization successful.",
       "notify_no_url": "No URL found for activity.",
-      "notify_tokens_cleared": "Strava tokens cleared."
+      "notify_tokens_cleared": "Strava tokens cleared.",
+      "widget_stats_name": "Strava Summary",
+      "widget_stats_description": "Total distance, workout count, and active time for the selected period.",
+      "widget_recent_name": "Recent Workouts",
+      "widget_recent_description": "Show your latest Strava workouts and open them in the browser.",
+      "widget_period_label": "Period",
+      "widget_period_7d": "Last 7 Days",
+      "widget_period_30d": "Last 30 Days",
+      "widget_metric_distance": "Distance",
+      "widget_metric_workouts": "Workouts",
+      "widget_metric_time": "Time",
+      "widget_connect_subtitle": "Connect your Strava account to view workouts.",
+      "widget_no_activities_subtitle": "New Strava workouts will appear here.",
+      "widget_open_activity": "Open {title}",
+      "widget_open_training": "Open Strava Training"
     },
     "zh_CN": {
       "plugin_description": "一个与 Strava 训练记录交互的插件",
@@ -100,7 +163,21 @@
       "notify_missing_token": "深度链接缺少 token 数据。",
       "notify_auth_success": "Strava 授权成功。",
       "notify_no_url": "未找到活动链接。",
-      "notify_tokens_cleared": "Strava 令牌已清除。"
+      "notify_tokens_cleared": "Strava 令牌已清除。",
+      "widget_stats_name": "Strava 训练统计",
+      "widget_stats_description": "查看近期训练总距离、次数与总时长。",
+      "widget_recent_name": "最近训练记录",
+      "widget_recent_description": "展示最近的 Strava 训练记录并一键打开详情。",
+      "widget_period_label": "统计周期",
+      "widget_period_7d": "最近 7 天",
+      "widget_period_30d": "最近 30 天",
+      "widget_metric_distance": "总距离",
+      "widget_metric_workouts": "训练次数",
+      "widget_metric_time": "总时长",
+      "widget_connect_subtitle": "连接 Strava 账号以查看训练数据。",
+      "widget_no_activities_subtitle": "新的 Strava 训练记录会显示在这里。",
+      "widget_open_activity": "打开 {title}",
+      "widget_open_training": "打开 Strava 训练页"
     }
   }
 }

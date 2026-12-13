@@ -1,3 +1,5 @@
+mod widget;
+
 use serde::{Deserialize, Serialize};
 use std::collections::hash_map::RandomState;
 use std::collections::HashMap;
@@ -5,10 +7,11 @@ use std::hash::{BuildHasher, Hasher};
 use std::sync::{Arc, Mutex};
 use std::time::{SystemTime, UNIX_EPOCH};
 use wox_plugin::{
-    export_wox_plugin, Context, DeleteCacheOption, HttpFetchOption, InitParams, LogLevel,
-    OpenUrlOption, PlainQuery, PluginResult, Query, QueryResponse, QueryResult,
-    QueryResultAction, QueryResultRestore, QueryResultTail, ReadCacheOption,
-    RestoreQueryResultRequest, SetSettingOption, ShowToastMsgOption, WoxApi, WoxImage, WoxPlugin,
+    export_wox_plugin, Context, DeleteCacheOption, GetWidgetSnapshotsOption,
+    GetWidgetSnapshotsResult, HttpFetchOption, InitParams, LogLevel, OpenUrlOption, PlainQuery,
+    PluginResult, Query, QueryResponse, QueryResult, QueryResultAction, QueryResultRestore,
+    QueryResultTail, ReadCacheOption, RestoreQueryResultRequest, RunWidgetActionOption,
+    RunWidgetActionResult, SetSettingOption, ShowToastMsgOption, WoxApi, WoxImage, WoxPlugin,
     WriteCacheOption,
 };
 
@@ -362,32 +365,37 @@ fn filter_activities(activities: &[StravaActivity], search_term: &str) -> Vec<St
         .collect()
 }
 
+fn start_connect_flow(ctx: &Context, api: &WoxApi) -> bool {
+    let state_payload = build_state_payload(STRAVA_WOX_DEEPLINK_BASE, &random_hex_nonce());
+    let _ = api.set_setting(ctx, SetSettingOption::new("oauth_state", &state_payload));
+    let authorize_url = build_worker_authorize_url(STRAVA_WORKER_URL, &state_payload);
+    let res = api.open_url(ctx, OpenUrlOption::new(authorize_url));
+    if res.success {
+        toast(
+            ctx,
+            api,
+            "notify_browser_opened",
+            "Browser opened. Finish Strava authorization.",
+        );
+    } else {
+        api.log(
+            ctx,
+            LogLevel::Error,
+            format!("Failed to open Strava auth URL: {}", res.err_msg),
+        );
+        toast(
+            ctx,
+            api,
+            "notify_auth_failed",
+            "Strava authorization failed.",
+        );
+    }
+    res.success
+}
+
 fn connect_action(ctx: &Context, api: &WoxApi) -> QueryResultAction {
     api.action(ctx, "i18n:action_connect", |act_ctx, act_api, _| {
-        let state_payload = build_state_payload(STRAVA_WOX_DEEPLINK_BASE, &random_hex_nonce());
-        let _ = act_api.set_setting(act_ctx, SetSettingOption::new("oauth_state", &state_payload));
-        let authorize_url = build_worker_authorize_url(STRAVA_WORKER_URL, &state_payload);
-        let res = act_api.open_url(act_ctx, OpenUrlOption::new(authorize_url));
-        if res.success {
-            toast(
-                act_ctx,
-                act_api,
-                "notify_browser_opened",
-                "Browser opened. Finish Strava authorization.",
-            );
-        } else {
-            act_api.log(
-                act_ctx,
-                LogLevel::Error,
-                format!("Failed to open Strava auth URL: {}", res.err_msg),
-            );
-            toast(
-                act_ctx,
-                act_api,
-                "notify_auth_failed",
-                "Strava authorization failed.",
-            );
-        }
+        let _ = start_connect_flow(act_ctx, act_api);
     })
     .with_icon(WoxImage::svg(OPEN_ICON_SVG))
     .with_default(true)
@@ -478,42 +486,46 @@ pub struct StravaPlugin {
 }
 
 impl StravaPlugin {
-    fn get_activities_cached(
+    fn get_activities_for_widget(
         &self,
         ctx: &Context,
         api: &WoxApi,
         settings: &StravaSettings,
-    ) -> Result<Vec<StravaActivity>, String> {
+        force_refresh: bool,
+    ) -> Result<(Vec<StravaActivity>, u64), String> {
         let now = now_secs();
-        if let Ok(guard) = self.cache.lock() {
-            if let Some(cached) = guard.as_ref() {
-                if !cached.activities.is_empty()
-                    && now.saturating_sub(cached.fetched_at_secs) < ACTIVITY_CACHE_TTL_SECS
-                {
-                    return Ok(cached.activities.clone());
+        if !force_refresh {
+            if let Ok(guard) = self.cache.lock() {
+                if let Some(cached) = guard.as_ref() {
+                    if !cached.activities.is_empty()
+                        && now.saturating_sub(cached.fetched_at_secs) < ACTIVITY_CACHE_TTL_SECS
+                    {
+                        return Ok((cached.activities.clone(), cached.fetched_at_secs));
+                    }
                 }
             }
-        }
 
-        // Check machine-local disk cache on cold start.
-        let disk = api.read_cache(ctx, ReadCacheOption::new(ACTIVITY_CACHE_KEY));
-        if disk.success && disk.found {
-            if let Ok(cached) = serde_json::from_str::<ActivityCache>(&disk.data) {
-                if !cached.activities.is_empty()
-                    && now.saturating_sub(cached.fetched_at_secs) < ACTIVITY_CACHE_TTL_SECS
-                {
-                    if let Ok(mut guard) = self.cache.lock() {
-                        *guard = Some(cached.clone());
+            // Check machine-local disk cache on cold start.
+            let disk = api.read_cache(ctx, ReadCacheOption::new(ACTIVITY_CACHE_KEY));
+            if disk.success && disk.found {
+                if let Ok(cached) = serde_json::from_str::<ActivityCache>(&disk.data) {
+                    if !cached.activities.is_empty()
+                        && now.saturating_sub(cached.fetched_at_secs) < ACTIVITY_CACHE_TTL_SECS
+                    {
+                        if let Ok(mut guard) = self.cache.lock() {
+                            *guard = Some(cached.clone());
+                        }
+                        return Ok((cached.activities, cached.fetched_at_secs));
                     }
-                    return Ok(cached.activities);
                 }
             }
         }
 
         let token = ensure_access_token(ctx, api, settings)?;
         let activities = fetch_activities(ctx, api, &token, settings.max_results)?;
+        let fetched_at_secs = now_secs();
         let entry = ActivityCache {
-            fetched_at_secs: now_secs(),
+            fetched_at_secs,
             activities: activities.clone(),
         };
         if let Ok(serialized) = serde_json::to_string(&entry) {
@@ -522,7 +534,17 @@ impl StravaPlugin {
         if let Ok(mut guard) = self.cache.lock() {
             *guard = Some(entry);
         }
-        Ok(activities)
+        Ok((activities, fetched_at_secs))
+    }
+
+    fn get_activities_cached(
+        &self,
+        ctx: &Context,
+        api: &WoxApi,
+        settings: &StravaSettings,
+    ) -> Result<Vec<StravaActivity>, String> {
+        self.get_activities_for_widget(ctx, api, settings, false)
+            .map(|(activities, _)| activities)
     }
 }
 
@@ -744,6 +766,24 @@ impl WoxPlugin for StravaPlugin {
                 .with_restore(QueryResultRestore::new().with_data(request.data))
                 .with_actions(vec![open_action]),
         ))
+    }
+
+    fn get_widget_snapshots(
+        &mut self,
+        ctx: &Context,
+        api: &WoxApi,
+        option: GetWidgetSnapshotsOption,
+    ) -> PluginResult<GetWidgetSnapshotsResult> {
+        widget::snapshots(self, ctx, api, option)
+    }
+
+    fn run_widget_action(
+        &mut self,
+        ctx: &Context,
+        api: &WoxApi,
+        option: RunWidgetActionOption,
+    ) -> PluginResult<RunWidgetActionResult> {
+        widget::widget_action(ctx, api, option)
     }
 }
 
