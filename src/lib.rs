@@ -21,8 +21,8 @@ const STRAVA_WOX_DEEPLINK_BASE: &str = "wox://plugin/c6f8712d-18a5-46f2-92e1-603
 const ACTIVITY_CACHE_KEY: &str = "strava_activities";
 const ACTIVITY_CACHE_TTL_SECS: u64 = 120;
 
-const OPEN_ICON_SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--wox-theme-icon-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5M19 5l-9 9"/><path d="M13 7H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-7"/></svg>"#;
-const EXECUTE_ICON_SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--wox-theme-icon-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>"#;
+const OPEN_ICON_SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--wox-theme-icon-color)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5M19 5l-9 9"/><path d="M13 7H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-7"/></svg>"#;
+const LOGOUT_ICON_SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--wox-theme-icon-color)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>"#;
 
 #[derive(Debug, Clone, Default)]
 struct StravaSettings {
@@ -670,7 +670,7 @@ impl WoxPlugin for StravaPlugin {
                         "Strava tokens cleared.",
                     );
                 })
-                .with_icon(WoxImage::svg(EXECUTE_ICON_SVG))
+                .with_icon(WoxImage::svg(LOGOUT_ICON_SVG))
                 .with_default(true)
                 .with_prevent_hide(true);
 
