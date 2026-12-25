@@ -12,7 +12,7 @@
   "Runtime": "WASM",
   "Website": "https://github.com/qianlifeng/Wox.Plugin.Strava",
   "Entry": "wox_plugin_strava.wasm",
-  "Icon": "relative:image/app.png",
+  "Icon": "relative:images/app.svg",
   "SupportedOS": [
     "windows",
     "linux",
@@ -90,7 +90,7 @@
       "Description": "i18n:widget_recent_description",
       "Template": "list",
       "Title": "i18n:widget_recent_name",
-      "TitleIcon": "relative:image/app.png",
+      "TitleIcon": "relative:images/app.svg",
       "RefreshIntervalSeconds": 600
     }
   ],

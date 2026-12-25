@@ -71,7 +71,7 @@ fn now_secs() -> u64 {
 }
 
 fn plugin_icon() -> WoxImage {
-    WoxImage::relative_path("image/app.png")
+    WoxImage::relative_path("images/app.svg")
 }
 
 fn translate_or(ctx: &Context, api: &WoxApi, key: &str, fallback: &str) -> String {

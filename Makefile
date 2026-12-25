@@ -22,10 +22,10 @@ test:
 build:
 	$(CARGO) build --target $(WASM_TARGET) --release
 	rm -rf $(DIST_DIR)
-	mkdir -p $(DIST_DIR)/image
+	mkdir -p $(DIST_DIR)/images
 	cp $(WASM_OUT) $(DIST_DIR)/wox_plugin_strava.wasm
 	cp plugin.json $(DIST_DIR)/plugin.json
-	cp image/app.png $(DIST_DIR)/image/app.png
+	cp images/app.svg $(DIST_DIR)/images/app.svg
 
 package: build
 	rm -f wox.plugin.$(PLUGIN_NAME).wox

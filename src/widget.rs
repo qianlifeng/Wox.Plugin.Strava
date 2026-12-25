@@ -165,7 +165,7 @@ fn build_stats_card(
     WidgetSnapshot {
         instance_id,
         title: Some(title_key.into()),
-        title_icon: Some("relative:image/app.png".into()),
+        title_icon: Some("relative:images/app.svg".into()),
         updated_at_ms: (fetched_at_secs > 0).then_some(fetched_at_secs as i64 * 1000),
         stats: Some(stats),
         actions: Some(actions),
